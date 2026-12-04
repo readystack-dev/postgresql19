@@ -1,0 +1,9 @@
+{
+  "schema": "kitforge.source_tree_hash.v1",
+  "slug": "postgresql19",
+  "repo": "https://github.com/postgres/postgres",
+  "ref": "REL_19_0",
+  "commit": "5c839a2a08b9b87a349be97371fac6c5a2873b10",
+  "tree_listing_sha256": "aaa2e0aedf24f46f7122ec89debf4b398f4cab901a120e1c599e2b8bd20bd3a0",
+  "file_count": 7708
+}

@@ -1,0 +1,41 @@
+{
+  "bases": [
+    {
+      "digest": "sha256:fea12ba16096adec0f699ce1c4da2154d320450e56c1f63671f95d2a3551c77b",
+      "layout": "bases/golang_1.27.3-bookworm_972b4110ba0f.oci",
+      "ref": "golang:1.27.3-bookworm@sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d74469ae4a595c6676e80a5"
+    },
+    {
+      "digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
+      "layout": "bases/ubuntu_24.04_261d8cb462e9.oci",
+      "ref": "ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2"
+    }
+  ],
+  "engine": {
+    "archive": "toolchain/buildkit.tar",
+    "image_digest": "sha256:e0e67ea9c4bb07bdef683e29f70f3b623d1eb9c82274a9ec04e6bb0511449fb0",
+    "kind": "buildkit",
+    "tag": "moby/buildkit:v0.31.2"
+  },
+  "inputs": {
+    "context": ".",
+    "dockerfile": "Dockerfile.offline.pinned",
+    "mtime_policy": "clamp",
+    "source_date_epoch": 1796354137,
+    "tree_hash": "sha256:a854993e428a10eebb24437d29ecb988866b49da4502a88e98b3febc53efdcf4"
+  },
+  "probe": {
+    "exec": "pg_isready -U postgres -h 127.0.0.1 -p 5432",
+    "port": 5432,
+    "secrets": [
+      "POSTGRES_PASSWORD"
+    ],
+    "timeout_s": 180
+  },
+  "schema": "readystack-rebuild-bundle/v0.1",
+  "subject": {
+    "config_digest": "sha256:d669c12950db77c04227690e9ec5e13e94656a27b4c179a34ee53adb663181a0",
+    "image_manifest_digest": "sha256:1478cc9fba11e2ca8d976d965c261523f5fc92f8150ec704bdd6055d94323b6a",
+    "name": "docker.io/readystack/postgresql19:19.0-CE-ubuntu24.04-r1"
+  }
+}

@@ -1,0 +1,8 @@
+image_manifest_digest=sha256:1478cc9fba11e2ca8d976d965c261523f5fc92f8150ec704bdd6055d94323b6a
+config_digest=sha256:d669c12950db77c04227690e9ec5e13e94656a27b4c179a34ee53adb663181a0
+tag=readystack/postgresql19:19.0-CE-ubuntu24.04-r1
+probe_port=5432
+probe_path=/
+probe_timeout=180
+verify_secret=POSTGRES_PASSWORD
+probe_exec=pg_isready -U postgres -h 127.0.0.1 -p 5432
