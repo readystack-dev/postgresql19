@@ -21,8 +21,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796354137,
-    "tree_hash": "sha256:a854993e428a10eebb24437d29ecb988866b49da4502a88e98b3febc53efdcf4"
+    "source_date_epoch": 1796782970,
+    "tree_hash": "sha256:618cb4bf986dcc05a0ada7e0fdfcdf1640f80a26bea56fca283c862b332ad67c"
   },
   "probe": {
     "exec": "pg_isready -U postgres -h 127.0.0.1 -p 5432",
@@ -34,8 +34,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:d669c12950db77c04227690e9ec5e13e94656a27b4c179a34ee53adb663181a0",
-    "image_manifest_digest": "sha256:1478cc9fba11e2ca8d976d965c261523f5fc92f8150ec704bdd6055d94323b6a",
-    "name": "docker.io/readystack/postgresql19:19.0-CE-ubuntu24.04-r1"
+    "config_digest": "sha256:9129a9230a6af06ad8135e4ea74cc12c3f63d9d44b67d4162279bea4bf7f32d4",
+    "image_manifest_digest": "sha256:5d19b3254af3f19d62dcba1bb94ad0c9e859bcf5266691b83130bd8dfb2afde9",
+    "name": "docker.io/readystack/postgresql19:19.0-CE-ubuntu24.04-r2"
   }
 }
