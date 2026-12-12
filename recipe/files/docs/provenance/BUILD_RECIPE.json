@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "postgresql19",
-  "image": "readystack/postgresql19:19.0-CE-ubuntu24.04-r2",
+  "image": "readystack/postgresql19:19.0-CE-ubuntu24.04-r3",
   "build_method": "source-rebuild-c",
   "source": {
     "repo": "https://github.com/postgres/postgres",
@@ -49,8 +49,8 @@
       "DEB_BUILD_OPTIONS": "nocheck"
     },
     "_note": "GIT-tree build (NOT a release tarball), so bison+flex+perl are MANDATORY (the grammar/scanner + catalog headers are generated, not committed). ./configure IS committed (no autoconf needed). world-bin builds src + config + contrib WITHOUT the documentation (no docbook/xsltproc), install-world-bin installs that same set into --prefix. The default configure keeps rpath pointed at /usr/local/pgsql/lib, so the runtime binaries find their own libpq/libpgport without LD_LIBRARY_PATH \u2014 which is WHY install_prefix must be IDENTICAL in the build and runtime stages (/usr/local/pgsql in both). --with-system-tzdata uses the OS tzdata (kept fresh by the runtime tzdata package) instead of bundling a stale copy. JIT is --without-llvm on purpose (LLVM is the single largest avoidable dependency + CVE surface). No PL languages, NLS, GSSAPI or LDAP (all opt-in, all OFF) to keep the attack surface minimal.",
-    "source_date_epoch": 1796782970,
-    "source_date_epoch_provenance": "the time release 19.0-CE-ubuntu24.04-r2 was cut (2026-12-09T02:22:50Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 5c839a2a08b9, dated 2026-11-16T20:02:58Z (source.commit_epoch).",
+    "source_date_epoch": 1797053110,
+    "source_date_epoch_provenance": "the time release 19.0-CE-ubuntu24.04-r3 was cut (2026-12-12T05:25:10Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 5c839a2a08b9, dated 2026-11-16T20:02:58Z (source.commit_epoch).",
     "commit": "5c839a2a08b9b87a349be97371fac6c5a2873b10",
     "source_date_epoch_basis": "release-cut",
     "commit_epoch": 1794859378

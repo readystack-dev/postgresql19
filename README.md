@@ -2,40 +2,26 @@
 
 **Stable, Open-source Releases, Automated** · [readystack.dev](https://readystack.dev)
 
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fpostgresql19-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/postgresql19) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/postgresql19)](https://hub.docker.com/r/readystack/postgresql19) [![Grade at release](https://img.shields.io/badge/grade%20at%20release-A%20%2894%25%29-2ea44f)](https://readystack.dev/products/postgresql19) [![Signed: cosign](https://img.shields.io/badge/signed-cosign-2ea44f)](https://readystack.dev/keys/cosign.pub) ![SBOM: SPDX](https://img.shields.io/badge/SBOM-SPDX-2ea44f) ![Provenance: SLSA v1](https://img.shields.io/badge/provenance-SLSA%20v1-2ea44f) ![Offline rebuild: verified](https://img.shields.io/badge/offline%20rebuild-verified-2ea44f)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fpostgresql19-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/postgresql19) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/postgresql19)](https://hub.docker.com/r/readystack/postgresql19)
 
 # PostgreSQL: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/postgresql19:19.0-CE-ubuntu24.04-r2`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/postgresql19:19.0-CE-ubuntu24.04-r3`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [19.0-CE-ubuntu24.04-r2](https://github.com/readystack-dev/postgresql19/releases/tag/19.0-CE-ubuntu24.04-r2)
-- Image: [`docker.io/readystack/postgresql19:19.0-CE-ubuntu24.04-r2`](https://hub.docker.com/r/readystack/postgresql19/tags), manifest digest `sha256:5d19b3254af3f19d62dcba1bb94ad0c9e859bcf5266691b83130bd8dfb2afde9`
+- Release: [19.0-CE-ubuntu24.04-r3](https://github.com/readystack-dev/postgresql19/releases/tag/19.0-CE-ubuntu24.04-r3)
+- Image: [`docker.io/readystack/postgresql19:19.0-CE-ubuntu24.04-r3`](https://hub.docker.com/r/readystack/postgresql19/tags), manifest digest `sha256:50a44f98327ea2bfc8baccab8b769524e3f8a959a55e84180bc67d6ea7cd430c`
 - Product page: https://readystack.dev/products/postgresql19
-- Source and build recipe: https://readystack.dev/products/postgresql19/recipe
-- Build trail: https://readystack.dev/products/postgresql19/trail/19.0-CE-ubuntu24.04-r2
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=postgresql19
 
 ## The image
 
 Single container. A self-contained PostgreSQL 19.0 object-relational database server, compiled from source (./configure && make world-bin && make install-world-bin). The image IS the complete running instance — PostgreSQL itself IS the database, so there is NO external database and NO sidecar. On first boot the entrypoint runs initdb to create the cluster under PGDATA (/var/lib/postgresql/data), then runs `postgres` in the foreground. Runs fully NON-ROOT as the postgres user.
 
-## This release
-
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-09 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
-  - Docker Scout counts 21 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
-- Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
-- Runs as a non-root user (`postgres`).
-- Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-09; the rebuilt image digest is the published one.
-- Base: Ubuntu 24.04.
-
-The current grade, measured again every day, is on https://readystack.dev/products/postgresql19.
-
 PostgreSQL is distributed under its upstream licence (PostgreSQL); the kit contains upstream's source under that licence, and each vendored component under its own.
 
 ## Download
 
-From the [19.0-CE-ubuntu24.04-r2 release](https://github.com/readystack-dev/postgresql19/releases/tag/19.0-CE-ubuntu24.04-r2): `ReadyStack-postgresql19-19.0-CE-ubuntu24.04-r2.tar.gz` (644.1 MB), SHA-256 `ce625b12a8e9bd4adc74917af06f9cde86684d07160c0058a3d914c4fb2fca21`.
+From the [19.0-CE-ubuntu24.04-r3 release](https://github.com/readystack-dev/postgresql19/releases/tag/19.0-CE-ubuntu24.04-r3): `ReadyStack-postgresql19-19.0-CE-ubuntu24.04-r3.tar.gz` (645.0 MB), SHA-256 `c60efb8d37208ffa24db777398c7aad456098162069b0c2a0a55b3b1a14a26d1`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -47,18 +33,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-postgresql19-19.0-CE-ubuntu24.04-r2.rebuild.json.sigstore ReadyStack-postgresql19-19.0-CE-ubuntu24.04-r2.rebuild.json
+  --bundle ReadyStack-postgresql19-19.0-CE-ubuntu24.04-r3.rebuild.json.sigstore ReadyStack-postgresql19-19.0-CE-ubuntu24.04-r3.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-postgresql19-19.0-CE-ubuntu24.04-r2.tar.gz
-cd 19.0-CE-ubuntu24.04-r2
+tar -xpzf ReadyStack-postgresql19-19.0-CE-ubuntu24.04-r3.tar.gz
+cd 19.0-CE-ubuntu24.04-r3
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-postgresql19-19.0-CE-ubuntu24.04-r2.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-postgresql19-19.0-CE-ubuntu24.04-r3.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 
